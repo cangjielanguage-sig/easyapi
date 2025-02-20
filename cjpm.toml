@@ -1,0 +1,22 @@
+[dependencies]
+  [dependencies.multipart]
+    git = "https://gitcode.com/Cangjie-SIG/multipart"
+    output-type = "static"
+    tag = "0.1.1"
+  [dependencies.http_router]
+    git = "https://gitcode.com/Cangjie-SIG/http_router"
+    output-type = "static"
+    tag = "0.1.0"
+
+[package]
+  cjc-version = "0.58.3"
+  compile-option = ""
+  description = "轻量级Http服务框架"
+  link-option = ""
+  name = "easyapi"
+  output-type = "static"
+  override-compile-option = ""
+  src-dir = ""
+  target-dir = ""
+  version = "0.1.0"
+  [package.package-configuration]

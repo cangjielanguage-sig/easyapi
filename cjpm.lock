@@ -1,0 +1,5 @@
+version = 0
+
+[requires]
+  http_router = {commitId = "e336e9b8836f26e3362d0c27ba3162445d022dde", git = "https://gitcode.com/Cangjie-SIG/http_router", output-type = "static", tag = "0.1.0"}
+  multipart = {commitId = "c8e7a2aa762e6d701a35200bf6cf39cfa9377db4", git = "https://gitcode.com/Cangjie-SIG/multipart", output-type = "static", tag = "0.1.1"}
