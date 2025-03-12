@@ -470,6 +470,93 @@ public class EasyUserData <: Resource {
 
 ## 案例
 
+### 宏
+```cj
+package demo
+
+import easyapi.route.*
+import easyapi.filter.*
+import easyapi.macros.*
+import log.*
+
+@EasyApiMain
+main(): Int64 {
+    let router = getRouter()
+    router.logger.level = LogLevel.DEBUG
+    router.cache.tempDir = './temp'
+
+    @FilterMapping(OtherFilter())
+
+    router.listen("0.0.0.0", 8080)
+
+    return 0
+}
+
+@FilterMapping
+class OtherFilter <: EasyFilter {
+    public func filter(ctx: EasyContext): Bool {
+        @Debug("OtherFilter")
+
+        ctx.subscribeResponse({
+            ctx => @Debug("OtherFilter::onResponse ${String.fromUtf8(ctx.readBody())}")
+        })
+        true
+    }
+
+    public func order(): Int64 {
+        1
+    }
+}
+
+@GetMapping["/"]
+func index(ctx: EasyContext): Unit {
+    let v = ctx.req.params.get("check")
+    if (let Some(p) <- v) {
+        @Debug("${p.getFirst()}")
+    } else {
+        @Debug("index")
+    }
+    ctx.writeBody("index")
+}
+
+@PostMapping["/hello/:name"]
+func hello(ctx: EasyContext): Unit {
+    let name = ctx.req.getPathValue("name")
+
+    let params = ctx.req.params
+
+    if (let Some(n) <- name) {
+        @Debug("${n}")
+        let date = params.get("date")
+        ctx.writeBody("hello world, ${n}, since ${date?.getFirst()}")
+    } else {
+        @Debug("hello")
+        ctx.writeBody("hello world")
+    }
+}
+
+@PostMapping["/file/upload/image"]
+func uploadImage(ctx: EasyContext): Unit {
+    @Debug("uploadImage ${ctx.req.bodySize}")
+
+    let form = ctx.req.multipartForm
+    for ((key, values) in form.values) {
+        @Debug("${key} = ${values}")
+    }
+    let fileReadBuffer = Array<Byte>(30, repeat: 0)
+    for ((key, files) in form.files) {
+        for (file in files) {
+            try (f = file.open()) {
+                let count = f.read(fileReadBuffer)
+                @Debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+            }
+        }
+    }
+    ctx.writeBody("uploadImage")
+}
+```
+
+### API
 ```cj
 package demo
 
