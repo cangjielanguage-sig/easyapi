@@ -16,7 +16,7 @@ public class EasyRequest <: Resource {
     private let _pathData: EasyUserData = EasyUserData()
 
     private let _cache: EasyCache
-    private var _multipartReader: ?MulitpartReader<ByteBuffer> = None
+    private var _multipartReader: ?MulitpartReader = None
 
     private var _isClosed: Bool = false
 
@@ -180,7 +180,7 @@ public class EasyRequest <: Resource {
         if (!isFormData) {
             return
         }
-        if (let (Some(input), Some(bodyBuffer)) <- (_bodyInputStream, _bodyBuffer)) {
+        if (let Some(input) <- _bodyInputStream) {
             let contentType = _headers.get(RequestHeaderContentType)
             var boundary = Array<Byte>()
             for (row in contentType) {
@@ -195,9 +195,7 @@ public class EasyRequest <: Resource {
                 throw Exception("missing boundary in Form Data")
             }
 
-            readBody(bodyBuffer)
-
-            let reader = MulitpartReader(bodyBuffer, boundary, 10 << 20)
+            let reader = MulitpartReader(input, boundary, 10 << 20)
             reader.tempDir = _cache.tempDir
             _multipartReader = reader
         }
