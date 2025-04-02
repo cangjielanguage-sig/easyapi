@@ -3,3 +3,5 @@
 .cache/
 target/
 __multipart/
+.
+*.macrocall

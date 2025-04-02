@@ -2,7 +2,7 @@
   [dependencies.multipart]
     git = "https://gitcode.com/Cangjie-SIG/multipart"
     output-type = "static"
-    tag = "0.1.1"
+    tag = "0.1.2"
   [dependencies.http_router]
     git = "https://gitcode.com/Cangjie-SIG/http_router"
     output-type = "static"
@@ -18,5 +18,5 @@
   override-compile-option = ""
   src-dir = ""
   target-dir = ""
-  version = "0.2.0"
+  version = "0.2.1"
   [package.package-configuration]
