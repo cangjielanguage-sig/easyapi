@@ -519,7 +519,7 @@ func index(ctx: EasyContext): Unit {
     ctx.writeBody("index")
 }
 
-@PostMapping["/hello/:name"]
+@ReqMapping["/hello/:name", GET, POST]
 func hello(ctx: EasyContext): Unit {
     let name = ctx.req.getPathValue("name")
 
