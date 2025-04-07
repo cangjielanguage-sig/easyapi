@@ -42,3 +42,40 @@ public macro DeleteMapping(attrs: Tokens, input: Tokens): Tokens {
     $input
     )
 }
+
+public macro ReqMapping(attrs: Tokens, input: Tokens): Tokens {
+    let name = getHandlerName(input)
+
+    let m = HashSet<String>()
+    var url = Token()
+
+    for (token in attrs) {
+        let val = token.value
+        let knd = token.kind
+        if (knd != STRING_LITERAL && knd != IDENTIFIER) {
+            continue
+        }
+        println("kind: ${knd} value: ${val}")
+        if (val == "GET" || val == "POST" || val == "PUT" || val == "DELETE") {
+            m.add(token.value.toAsciiLower())
+            continue
+        }
+        if (knd == STRING_LITERAL) {
+            url = token
+        }
+    }
+
+    if (m.isEmpty()) {
+        m.add("GET")
+    }
+
+    var registerHandler = Tokens()
+    for (method in m) {
+        let mth = Token(IDENTIFIER, method)
+        registerHandler += quote(let _ = getRouter().$mth($url, $name)) + Token(NL, "\n")
+    }
+
+    quote(
+    $registerHandler$input
+    )
+}
