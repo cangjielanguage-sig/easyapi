@@ -34,49 +34,53 @@ class OtherFilter <: EasyFilter {
     }
 }
 
-@GetMapping["/"]
-func index(ctx: EasyContext): Unit {
-    let v = ctx.req.params.get("check")
-    if (let Some(p) <- v) {
-        @Debug("${p.getFirst()}")
-    } else {
-        @Debug("index")
+@RouterGroup["/api"](
+    @GetMapping["/"]
+    func index(ctx: EasyContext): Unit {
+        let v = ctx.req.params.get("check")
+        if (let Some(p) <- v) {
+            @Debug("${p.getFirst()}")
+        } else {
+            @Debug("index")
+        }
+        ctx.writeBody("index")
     }
-    ctx.writeBody("index")
-}
+    
+    @RouterGroup["/hello"](
+        @PostMapping["/:name"]
+        func hello(ctx: EasyContext): Unit {
+            let name = ctx.req.getPathValue("name")
 
-@PostMapping["/hello/:name"]
-func hello(ctx: EasyContext): Unit {
-    let name = ctx.req.getPathValue("name")
+            let params = ctx.req.params
 
-    let params = ctx.req.params
-
-    if (let Some(n) <- name) {
-        @Debug("${n}")
-        let date = params.get("date")
-        ctx.writeBody("hello world, ${n}, since ${date?.getFirst()}")
-    } else {
-        @Debug("hello")
-        ctx.writeBody("hello world")
-    }
-}
-
-@PostMapping["/file/upload/image"]
-func uploadImage(ctx: EasyContext): Unit {
-    @Debug("uploadImage ${ctx.req.bodySize}")
-
-    let form = ctx.req.multipartForm
-    for ((key, values) in form.values) {
-        @Debug("${key} = ${values}")
-    }
-    let fileReadBuffer = Array<Byte>(30, repeat: 0)
-    for ((key, files) in form.files) {
-        for (file in files) {
-            try (f = file.open()) {
-                let count = f.read(fileReadBuffer)
-                @Debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+            if (let Some(n) <- name) {
+                @Debug("${n}")
+                let date = params.get("date")
+                ctx.writeBody("hello world, ${n}, since ${date?.getFirst()}")
+            } else {
+                @Debug("hello")
+                ctx.writeBody("hello world")
             }
         }
+    )
+
+    @PostMapping["/file/upload/image"]
+    func uploadImage(ctx: EasyContext): Unit {
+        @Debug("uploadImage ${ctx.req.bodySize}")
+
+        let form = ctx.req.multipartForm
+        for ((key, values) in form.values) {
+            @Debug("${key} = ${values}")
+        }
+        let fileReadBuffer = Array<Byte>(30, repeat: 0)
+        for ((key, files) in form.files) {
+            for (file in files) {
+                try (f = file.open()) {
+                    let count = f.read(fileReadBuffer)
+                    @Debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+                }
+            }
+        }
+        ctx.writeBody("uploadImage")
     }
-    ctx.writeBody("uploadImage")
-}
+)
