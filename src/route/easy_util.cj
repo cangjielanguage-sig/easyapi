@@ -11,6 +11,7 @@ internal import logger.*
 internal import std.console.Console
 internal import multipart.*
 internal import http_router.*
+internal import easyapi.util.*
 
 func filterComparator(r1: EasyFilter, r2: EasyFilter) {
     if (r1.order() > r2.order()) {

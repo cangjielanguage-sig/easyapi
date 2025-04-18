@@ -5,6 +5,7 @@ var globalLogger: Logger = SimpleLogger(Console.stdOut)
 public class EasyRoute {
     private var _server: ?Server = None
     private var _distributor: EasyDistributor = EasyDistributor()
+    private var _basePath: String = "/"
 
     private prop server: Server {
         get() {
@@ -31,41 +32,59 @@ public class EasyRoute {
         }
     }
 
+    public mut prop basePath: String {
+        get() {
+            _basePath
+        }
+        set(v) {
+            let val = v.trimAscii()
+            _basePath = if (val.isEmpty()) {
+                "/"
+            } else {
+                val
+            }
+        }
+    }
+
     public EasyRoute() {
     }
 
+    func wrapPath(p: String): String {
+        resolveRouterPath(basePath + p)
+    }
+
     public func get(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.GET, path, handler)
+        this._distributor.register(EasyRequestMethod.GET, wrapPath(path), handler)
         this
     }
 
     public func post(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.POST, path, handler)
+        this._distributor.register(EasyRequestMethod.POST, wrapPath(path), handler)
         this
     }
 
     public func put(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.PUT, path, handler)
+        this._distributor.register(EasyRequestMethod.PUT, wrapPath(path), handler)
         this
     }
 
     public func delete(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.DELETE, path, handler)
+        this._distributor.register(EasyRequestMethod.DELETE, wrapPath(path), handler)
         this
     }
 
     public func head(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.HEAD, path, handler)
+        this._distributor.register(EasyRequestMethod.HEAD, wrapPath(path), handler)
         this
     }
 
     public func options(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.OPTIONS, path, handler)
+        this._distributor.register(EasyRequestMethod.OPTIONS, wrapPath(path), handler)
         this
     }
 
     public func patch(path: String, handler: EasyHandler): This {
-        this._distributor.register(EasyRequestMethod.PATCH, path, handler)
+        this._distributor.register(EasyRequestMethod.PATCH, wrapPath(path), handler)
         this
     }
 
