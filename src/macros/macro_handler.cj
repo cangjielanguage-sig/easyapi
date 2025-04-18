@@ -43,6 +43,33 @@ public macro DeleteMapping(attrs: Tokens, input: Tokens): Tokens {
     )
 }
 
+public macro HeadMapping(attrs: Tokens, input: Tokens): Tokens {
+    let name = getHandlerName(input)
+
+    quote(
+    let _ = getRouter().head($attrs, $name)
+    $input
+    )
+}
+
+public macro OptionsMapping(attrs: Tokens, input: Tokens): Tokens {
+    let name = getHandlerName(input)
+
+    quote(
+    let _ = getRouter().options($attrs, $name)
+    $input
+    )
+}
+
+public macro PatchMapping(attrs: Tokens, input: Tokens): Tokens {
+    let name = getHandlerName(input)
+
+    quote(
+    let _ = getRouter().patch($attrs, $name)
+    $input
+    )
+}
+
 public macro ReqMapping(attrs: Tokens, input: Tokens): Tokens {
     let name = getHandlerName(input)
 
@@ -50,14 +77,13 @@ public macro ReqMapping(attrs: Tokens, input: Tokens): Tokens {
     var url = Token()
 
     for (token in attrs) {
-        let val = token.value
+        let val = token.value.toAsciiLower()
         let knd = token.kind
         if (knd != STRING_LITERAL && knd != IDENTIFIER) {
             continue
         }
-        println("kind: ${knd} value: ${val}")
-        if (val == "GET" || val == "POST" || val == "PUT" || val == "DELETE") {
-            m.add(token.value.toAsciiLower())
+        if (isRequestMethod(val)) {
+            m.add(val)
             continue
         }
         if (knd == STRING_LITERAL) {

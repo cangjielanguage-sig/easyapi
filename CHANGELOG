@@ -1,3 +1,6 @@
+# 0.2.3
+新增路由分组RouterGroup宏
+
 # 0.2.2
 新增ReqMapping宏
 

@@ -8,6 +8,7 @@ import log.*
 @EasyApiMain
 main(): Int64 {
     let router = getRouter()
+    router.basePath = "/api"
     router.logger.level = LogLevel.DEBUG
     router.cache.tempDir = './temp'
 
@@ -34,7 +35,7 @@ class OtherFilter <: EasyFilter {
     }
 }
 
-@RouterGroup["/api"](
+@RouterGroup["/test"](
     @GetMapping["/"]
     func index(ctx: EasyContext): Unit {
         let v = ctx.req.params.get("check")
@@ -46,8 +47,8 @@ class OtherFilter <: EasyFilter {
         ctx.writeBody("index")
     }
     
-    @RouterGroup["/hello"](
-        @PostMapping["/:name"]
+    @RouterGroup["/hello/"](
+        @PostMapping["/"+":name"]
         func hello(ctx: EasyContext): Unit {
             let name = ctx.req.getPathValue("name")
 
