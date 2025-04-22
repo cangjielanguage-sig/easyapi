@@ -63,8 +63,8 @@ class EasyRequestHandler <: HttpRequestHandler {
 
 func notfoundHandle(ctx: EasyContext): Unit {
     let path = ctx.req.url.path
-    ctx.statusCode = HttpStatusCode.STATUS_NOT_FOUND
-    ctx.writeBody("[${path}] Not Found")
+    ctx.res.statusCode = HttpStatusCode.STATUS_NOT_FOUND
+    ctx.res.writeBody("[${path}] Not Found")
 }
 
 class EasyDistributor <: HttpRequestDistributor {

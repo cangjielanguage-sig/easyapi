@@ -470,7 +470,11 @@ public class EasyUserData <: Resource {
 
 ## 案例
 
-### 宏
+### 项目实践
+
+[开源仓颉组织官网后端](https://gitcode.com/OpenCangjieCommunity/official-backend)
+
+### API
 ```cj
 package demo
 
@@ -482,6 +486,7 @@ import log.*
 @EasyApiMain
 main(): Int64 {
     let router = getRouter()
+    router.basePath = "/api"
     router.logger.level = LogLevel.DEBUG
     router.cache.tempDir = './temp'
 
@@ -498,7 +503,7 @@ class OtherFilter <: EasyFilter {
         @Debug("OtherFilter")
 
         ctx.subscribeResponse({
-            ctx => @Debug("OtherFilter::onResponse ${String.fromUtf8(ctx.readBody())}")
+            ctx => @Debug("OtherFilter::onResponse ${String.fromUtf8(ctx.res.readBody())}")
         })
         true
     }
@@ -508,139 +513,55 @@ class OtherFilter <: EasyFilter {
     }
 }
 
-@GetMapping["/"]
-func index(ctx: EasyContext): Unit {
-    let v = ctx.req.params.get("check")
-    if (let Some(p) <- v) {
-        @Debug("${p.getFirst()}")
-    } else {
-        @Debug("index")
+@RouterGroup["/test"](
+    @GetMapping["/"]
+    func index(ctx: EasyContext): Unit {
+        let v = ctx.req.params.get("check")
+        if (let Some(p) <- v) {
+            @Debug("${p.getFirst()}")
+        } else {
+            @Debug("index")
+        }
+        ctx.res.writeBody("index")
     }
-    ctx.res.writeBody("index")
-}
+    
+    @RouterGroup["/hello/"](
+        @PostMapping["/"+":name"]
+        func hello(ctx: EasyContext): Unit {
+            let name = ctx.req.getPathValue("name")
 
-@ReqMapping["/hello/:name", GET, POST]
-func hello(ctx: EasyContext): Unit {
-    let name = ctx.req.getPathValue("name")
+            let params = ctx.req.params
 
-    let params = ctx.req.params
-
-    if (let Some(n) <- name) {
-        @Debug("${n}")
-        let date = params.get("date")
-        ctx.res.writeBody("hello world, ${n}, since ${date?.getFirst()}")
-    } else {
-        @Debug("hello")
-        ctx.res.writeBody("hello world")
-    }
-}
-
-@PostMapping["/file/upload/image"]
-func uploadImage(ctx: EasyContext): Unit {
-    @Debug("uploadImage ${ctx.req.bodySize}")
-
-    let form = ctx.req.multipartForm
-    for ((key, values) in form.values) {
-        @Debug("${key} = ${values}")
-    }
-    let fileReadBuffer = Array<Byte>(30, repeat: 0)
-    for ((key, files) in form.files) {
-        for (file in files) {
-            try (f = file.open()) {
-                let count = f.read(fileReadBuffer)
-                @Debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+            if (let Some(n) <- name) {
+                @Debug("${n}")
+                let date = params.get("date")
+                ctx.res.writeBody("hello world, ${n}, since ${date?.getFirst()}")
+            } else {
+                @Debug("hello")
+                ctx.res.writeBody("hello world")
             }
         }
-    }
-    ctx.res.writeBody("uploadImage")
-}
-```
+    )
 
-### API
-```cj
-package demo
+    @PostMapping["/file/upload/image"]
+    func uploadImage(ctx: EasyContext): Unit {
+        @Debug("uploadImage ${ctx.req.bodySize}")
 
-import easyapi.route.*
-import easyapi.filter.*
-import log.*
-
-main(): Int64 {
-    let router = EasyRoute()
-    router.logger.level = LogLevel.DEBUG
-    router.cache.tempDir = './temp'
-
-    router.filter(OtherFilter())
-    router.filter(EasyLoggerFilter())
-
-    router.get("/", index)
-    router.post("/api/hello/:name", hello)
-    router.post("/api/file/upload/image", uploadImage)
-
-    router.listen("0.0.0.0", 8080)
-
-    return 0
-}
-
-class OtherFilter <: EasyFilter {
-    public func filter(ctx: EasyContext): Bool {
-        ctx.logger.debug("OtherFilter")
-
-        ctx.subscribeResponse({
-            ctx => ctx.logger.debug("OtherFilter::onResponse ${String.fromUtf8(ctx.readBody())}")
-        })
-        true
-    }
-
-    public func order(): Int64 {
-        1
-    }
-}
-
-func index(ctx: EasyContext): Unit {
-    let v = ctx.req.params.get("check")
-    if (let Some(p) <- v) {
-        ctx.logger.debug("${p.getFirst()}")
-    } else {
-        ctx.logger.debug("index")
-    }
-    ctx.res.writeBody("index")
-}
-
-func hello(ctx: EasyContext): Unit {
-    let name = ctx.req.getPathValue("name")
-
-    // ctx.logger.debug("path.keysets ${ctx.req.pathValueKeys}")
-
-    let params = ctx.req.params
-
-    // ctx.logger.debug("params.keysets ${ctx.req.paramKeys}")
-
-    if (let Some(n) <- name) {
-        ctx.logger.debug("${n as String}")
-        let date = params.get("date")
-        ctx.res.writeBody("hello world, ${(n as String)??""}, since ${date?.getFirst()}")
-    } else {
-        ctx.logger.debug("hello")
-        ctx.res.writeBody("hello world")
-    }
-}
-
-func uploadImage(ctx: EasyContext): Unit {
-    ctx.logger.debug("uploadImage ${ctx.req.bodySize}")
-
-    let form = ctx.req.multipartForm
-    for ((key, values) in form.values) {
-        ctx.logger.debug("${key} = ${values}")
-    }
-    let fileReadBuffer = Array<Byte>(30, repeat: 0)
-    for ((key, files) in form.files) {
-        for (file in files) {
-            try (f = file.open()) {
-                let count = f.read(fileReadBuffer)
-                ctx.logger.debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+        let form = ctx.req.multipartForm
+        for ((key, values) in form.values) {
+            @Debug("${key} = ${values}")
+        }
+        let fileReadBuffer = Array<Byte>(30, repeat: 0)
+        for ((key, files) in form.files) {
+            for (file in files) {
+                try (f = file.open()) {
+                    let count = f.read(fileReadBuffer)
+                    @Debug("${key} read_count: ${count} bytes: ${fileReadBuffer[..count]}")
+                }
             }
         }
+        ctx.res.writeBody("uploadImage")
     }
-    ctx.res.writeBody("uploadImage")
-}
+)
+
 ```

@@ -25,7 +25,7 @@ class OtherFilter <: EasyFilter {
         @Debug("OtherFilter")
 
         ctx.subscribeResponse({
-            ctx => @Debug("OtherFilter::onResponse ${String.fromUtf8(ctx.readBody())}")
+            ctx => @Debug("OtherFilter::onResponse ${String.fromUtf8(ctx.res.readBody())}")
         })
         true
     }

@@ -44,7 +44,7 @@ public class EasyLoggerFilter <: EasyFilter {
 
         ctx.subscribeResponse(
             {
-                ctx => ctx.logger.debug("DEBUG LoggerFilter::onResponse ${String.fromUtf8(ctx.readBody())}")
+                ctx => ctx.logger.debug("DEBUG LoggerFilter::onResponse ${String.fromUtf8(ctx.res.readBody())}")
             })
 
         true
