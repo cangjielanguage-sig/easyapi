@@ -44,7 +44,7 @@ class OtherFilter <: EasyFilter {
         } else {
             @Debug("index")
         }
-        ctx.writeBody("index")
+        ctx.res.writeBody("index")
     }
     
     @RouterGroup["/hello/"](
@@ -57,10 +57,10 @@ class OtherFilter <: EasyFilter {
             if (let Some(n) <- name) {
                 @Debug("${n}")
                 let date = params.get("date")
-                ctx.writeBody("hello world, ${n}, since ${date?.getFirst()}")
+                ctx.res.writeBody("hello world, ${n}, since ${date?.getFirst()}")
             } else {
                 @Debug("hello")
-                ctx.writeBody("hello world")
+                ctx.res.writeBody("hello world")
             }
         }
     )
@@ -82,6 +82,6 @@ class OtherFilter <: EasyFilter {
                 }
             }
         }
-        ctx.writeBody("uploadImage")
+        ctx.res.writeBody("uploadImage")
     }
 )

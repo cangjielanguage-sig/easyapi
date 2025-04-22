@@ -516,7 +516,7 @@ func index(ctx: EasyContext): Unit {
     } else {
         @Debug("index")
     }
-    ctx.writeBody("index")
+    ctx.res.writeBody("index")
 }
 
 @ReqMapping["/hello/:name", GET, POST]
@@ -528,10 +528,10 @@ func hello(ctx: EasyContext): Unit {
     if (let Some(n) <- name) {
         @Debug("${n}")
         let date = params.get("date")
-        ctx.writeBody("hello world, ${n}, since ${date?.getFirst()}")
+        ctx.res.writeBody("hello world, ${n}, since ${date?.getFirst()}")
     } else {
         @Debug("hello")
-        ctx.writeBody("hello world")
+        ctx.res.writeBody("hello world")
     }
 }
 
@@ -552,7 +552,7 @@ func uploadImage(ctx: EasyContext): Unit {
             }
         }
     }
-    ctx.writeBody("uploadImage")
+    ctx.res.writeBody("uploadImage")
 }
 ```
 
@@ -603,7 +603,7 @@ func index(ctx: EasyContext): Unit {
     } else {
         ctx.logger.debug("index")
     }
-    ctx.writeBody("index")
+    ctx.res.writeBody("index")
 }
 
 func hello(ctx: EasyContext): Unit {
@@ -618,10 +618,10 @@ func hello(ctx: EasyContext): Unit {
     if (let Some(n) <- name) {
         ctx.logger.debug("${n as String}")
         let date = params.get("date")
-        ctx.writeBody("hello world, ${(n as String)??""}, since ${date?.getFirst()}")
+        ctx.res.writeBody("hello world, ${(n as String)??""}, since ${date?.getFirst()}")
     } else {
         ctx.logger.debug("hello")
-        ctx.writeBody("hello world")
+        ctx.res.writeBody("hello world")
     }
 }
 
@@ -641,6 +641,6 @@ func uploadImage(ctx: EasyContext): Unit {
             }
         }
     }
-    ctx.writeBody("uploadImage")
+    ctx.res.writeBody("uploadImage")
 }
 ```
