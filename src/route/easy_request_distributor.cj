@@ -14,9 +14,17 @@ class EasyRequestHandler <: HttpRequestHandler {
         _handlerNodes[m].addHandler(path, handler)
     }
 
+    func wrapPath(p: String): String {
+        if (p.startsWith("/")) {
+            p
+        } else {
+            "/${p}"
+        }
+    }
+
     func unwrapPath(p: String): ?String {
         if (p.startsWith(config.basePath)) {
-            p[config.basePath.size-1..]
+            p[config.basePath.size - 1..]
         } else {
             None
         }
