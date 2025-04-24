@@ -2,7 +2,7 @@ package easyapi.route
 
 public class EasyResponse <: Resource {
     private let _req: EasyRequest
-    private let _cache: EasyCache
+    private let _config: EasyConfig
 
     private var _statusCode: UInt16 = HttpStatusCode.STATUS_OK
     private var _responseBody: ?ByteBuffer = None
@@ -42,9 +42,9 @@ public class EasyResponse <: Resource {
         }
     }
 
-    EasyResponse(req: EasyRequest, cache: EasyCache) {
+    EasyResponse(req: EasyRequest, config: EasyConfig) {
         this._req = req
-        this._cache = cache
+        this._config = config
     }
 
     public func writeBody(str: String): This {

@@ -6,7 +6,7 @@ public class EasyContext {
     private let _req: EasyRequest
     private let _res: EasyResponse
 
-    private let cache: EasyCache
+    private let config: EasyConfig
 
     private let _respHooks: ArrayStack<ResponseHook> = ArrayStack()
 
@@ -41,11 +41,11 @@ public class EasyContext {
         }
     }
 
-    public EasyContext(ctx: HttpContext, _cache: EasyCache) {
+    public EasyContext(ctx: HttpContext, _config: EasyConfig) {
         _ctx = ctx
-        cache = _cache
-        _req = EasyRequest(ctx.request, _cache)
-        _res = EasyResponse(_req, _cache)
+        config = _config
+        _req = EasyRequest(ctx.request, _config)
+        _res = EasyResponse(_req, _config)
     }
 
     public func setUserValue(key: String, value: Any) {

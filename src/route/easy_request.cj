@@ -15,7 +15,7 @@ public class EasyRequest <: Resource {
     private let _params: EasyParams
     private let _pathData: EasyUserData = EasyUserData()
 
-    private let _cache: EasyCache
+    private let _config: EasyConfig
     private var _multipartReader: ?MulitpartReader = None
 
     private var _isClosed: Bool = false
@@ -122,7 +122,7 @@ public class EasyRequest <: Resource {
         }
     }
 
-    EasyRequest(req: HttpRequest, cache: EasyCache) {
+    EasyRequest(req: HttpRequest, config: EasyConfig) {
         _req = req
 
         _url = req.url
@@ -130,7 +130,7 @@ public class EasyRequest <: Resource {
         _remoteAddr = req.remoteAddr
         _headers = req.headers
         _trailers = req.trailers
-        _cache = cache
+        _config = config
         _bodySize = req.bodySize ?? BODY_EOF
 
         if (_bodySize == BODY_EOF) {
@@ -196,7 +196,7 @@ public class EasyRequest <: Resource {
             }
 
             let reader = MulitpartReader(input, boundary, 10 << 20)
-            reader.tempDir = _cache.tempDir
+            reader.tempDir = _config.tempDir
             _multipartReader = reader
         }
     }

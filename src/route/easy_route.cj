@@ -5,7 +5,6 @@ var globalLogger: Logger = SimpleLogger(Console.stdOut)
 public class EasyRoute {
     private var _server: ?Server = None
     private var _distributor: EasyDistributor = EasyDistributor()
-    private var _basePath: String = "/"
 
     private prop server: Server {
         get() {
@@ -26,23 +25,9 @@ public class EasyRoute {
         }
     }
 
-    public prop cache: EasyCache {
+    public prop config: EasyConfig {
         get() {
-            _distributor.cache
-        }
-    }
-
-    public mut prop basePath: String {
-        get() {
-            _basePath
-        }
-        set(v) {
-            let val = v.trimAscii()
-            _basePath = if (val.isEmpty()) {
-                "/"
-            } else {
-                val
-            }
+            _distributor.config
         }
     }
 
@@ -50,7 +35,7 @@ public class EasyRoute {
     }
 
     func wrapPath(p: String): String {
-        resolveRouterPath(basePath + p)
+        p
     }
 
     public func get(path: String, handler: EasyHandler): This {

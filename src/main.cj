@@ -8,9 +8,9 @@ import log.*
 @EasyApiMain
 main(): Int64 {
     let router = getRouter()
-    router.basePath = "/api"
+    router.config.basePath = "/api"
     router.logger.level = LogLevel.DEBUG
-    router.cache.tempDir = './temp'
+    router.config.tempDir = './temp'
 
     @FilterMapping(OtherFilter())
 

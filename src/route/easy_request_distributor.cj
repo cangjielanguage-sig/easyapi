@@ -3,7 +3,7 @@ package easyapi.route
 class EasyRequestHandler <: HttpRequestHandler {
     private let _handlerNodes: Map<String, Node<EasyHandler>> = HashMap()
     private let _filters: ArrayList<EasyFilter> = ArrayList()
-    let cache = EasyCache()
+    let config = EasyConfig()
 
     func register(method: EasyRequestMethod, path: String, handler: EasyHandler): Unit {
         let m = method.toString()
@@ -14,8 +14,16 @@ class EasyRequestHandler <: HttpRequestHandler {
         _handlerNodes[m].addHandler(path, handler)
     }
 
+    func unwrapPath(p: String): ?String {
+        if (p.startsWith(config.basePath)) {
+            p[config.basePath.size..]
+        } else {
+            None
+        }
+    }
+
     public func handle(ctx: HttpContext): Unit {
-        let _ctx = EasyContext(ctx, cache)
+        let _ctx = EasyContext(ctx, config)
 
         if (!_filters.isEmpty()) {
             for (filter in _filters) {
@@ -28,11 +36,15 @@ class EasyRequestHandler <: HttpRequestHandler {
 
         let root = _handlerNodes.get(ctx.request.method)
         let handler: ?EasyHandler = if (let Some(r) <- root) {
-            let ret = r.getHandler(
-                ctx.request.url.path,
-                _ctx.req.setPathValue
-            )
-            ret[0]
+            if (let Some(path) <- unwrapPath(ctx.request.url.path)) {
+                let ret = r.getHandler(
+                    path,
+                    _ctx.req.setPathValue
+                )
+                ret[0]
+            } else {
+                None
+            }
         } else {
             None
         }
@@ -70,9 +82,9 @@ func notfoundHandle(ctx: EasyContext): Unit {
 class EasyDistributor <: HttpRequestDistributor {
     private let _handler: EasyRequestHandler = EasyRequestHandler()
 
-    public prop cache: EasyCache {
+    public prop config: EasyConfig {
         get() {
-            _handler.cache
+            _handler.config
         }
     }
 
@@ -96,6 +108,6 @@ class EasyDistributor <: HttpRequestDistributor {
     }
 
     func close() {
-        cache.close()
+        config.close()
     }
 }

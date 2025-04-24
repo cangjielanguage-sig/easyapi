@@ -62,7 +62,7 @@ public class EasyRoute {
     /**
     * 缓存配置
     */
-    public prop cache: EasyCache 
+    public prop config: EasyConfig 
 
     /**
     * 添加GET方法处理器
@@ -149,9 +149,9 @@ public class EasyContext {
     * 构造函数
     *
     * @param ctx Http请求上下文
-    * @param cache 缓存配置
+    * @param config 缓存配置
     */
-    public EasyContext(ctx: HttpContext, cache: EasyCache) 
+    public EasyContext(ctx: HttpContext, config: EasyConfig) 
 
     /**
     * 请求实例
@@ -264,12 +264,12 @@ public class EasyContext {
 ```
 
 
-#### EasyCache
+#### EasyConfig
 
 缓存配置
 
 ```cj
-public class EasyCache {
+public class EasyConfig {
     /**
     * 自定义缓存目录
     */
@@ -486,9 +486,9 @@ import log.*
 @EasyApiMain
 main(): Int64 {
     let router = getRouter()
-    router.basePath = "/api"
+    router.config.basePath = "/api"
     router.logger.level = LogLevel.DEBUG
-    router.cache.tempDir = './temp'
+    router.config.tempDir = './temp'
 
     @FilterMapping(OtherFilter())
 
