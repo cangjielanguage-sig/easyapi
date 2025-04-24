@@ -18,7 +18,6 @@ public macro RouterGroup(attrs: Tokens, input: Tokens): Tokens {
             if (isRouteRequestExpr(d)) {
                 var expr = Tokens()
                 var appended = false
-                d.expr.dump()
                 let exprTokens = d.expr.toTokens()
                 for (idx in 0..exprTokens.size) {
                     let t = exprTokens[idx]
