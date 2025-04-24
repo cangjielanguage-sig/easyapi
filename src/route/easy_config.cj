@@ -12,8 +12,10 @@ public class EasyConfig {
             let val = resolveRouterPath(v.trimAscii())
             _basePath = if (val.isEmpty()) {
                 "/"
-            } else {
+            } else if (val.startsWith("/")) {
                 val
+            } else {
+                "/${val}"
             }
         }
     }
