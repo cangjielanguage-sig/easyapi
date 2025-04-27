@@ -472,7 +472,9 @@ public class EasyUserData <: Resource {
 
 ### 项目实践
 
-[开源仓颉组织官网后端](https://gitcode.com/OpenCangjieCommunity/official-backend)
+- [开源仓颉组织官网后端](https://gitcode.com/OpenCangjieCommunity/official-backend)
+
+- [网络应用开发框架](https://gitcode.com/changeden/easyframework)
 
 ### API
 ```cj
