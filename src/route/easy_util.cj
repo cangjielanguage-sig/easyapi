@@ -1,13 +1,13 @@
 package easyapi.route
 
 internal import std.collection.*
-internal import net.http.*
+internal import stdx.net.http.*
 internal import std.io.*
 internal import std.fs.*
 internal import std.time.*
-internal import encoding.url.*
-internal import log.*
-internal import logger.*
+internal import stdx.encoding.url.*
+internal import stdx.log.*
+internal import stdx.logger.*
 internal import std.console.Console
 internal import multipart.*
 internal import http_router.*

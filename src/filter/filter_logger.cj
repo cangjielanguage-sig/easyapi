@@ -1,7 +1,7 @@
 package easyapi.filter
 
 internal import easyapi.route.*
-internal import log.*
+internal import stdx.log.*
 internal import std.time.*
 internal import std.collection.*
 
