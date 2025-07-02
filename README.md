@@ -203,7 +203,7 @@ public class EasyContext {
 
 #### EasyConfig
 
-缓存配置
+路由配置
 
 ```cj
 public class EasyConfig {
