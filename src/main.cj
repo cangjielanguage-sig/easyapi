@@ -3,7 +3,7 @@ package easyapi
 import easyapi.route.*
 import easyapi.filter.*
 import easyapi.macros.*
-import log.*
+import stdx.log.*
 
 @EasyApiMain
 main(): Int64 {
