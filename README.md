@@ -60,7 +60,7 @@ public class EasyRoute {
     public mut prop logger: Logger 
 
     /**
-    * 缓存配置
+    * 路由配置
     */
     public prop config: EasyConfig 
 
@@ -70,7 +70,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func get(path: String, handler: EasyHandler): This 
+    public func get(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加POST方法处理器
@@ -78,7 +78,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func post(path: String, handler: EasyHandler): This 
+    public func post(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加PUT方法处理器
@@ -86,7 +86,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func put(path: String, handler: EasyHandler): This 
+    public func put(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加DELETE方法处理器
@@ -94,7 +94,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func delete(path: String, handler: EasyHandler): This 
+    public func delete(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加HEAD方法处理器
@@ -102,7 +102,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func head(path: String, handler: EasyHandler): This 
+    public func head(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加OPTIONS方法处理器
@@ -110,7 +110,7 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func options(path: String, handler: EasyHandler): This 
+    public func options(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加PATCH方法处理器
@@ -118,14 +118,14 @@ public class EasyRoute {
     * @param path 路由路径
     * @param handler 路由处理器
     */
-    public func patch(path: String, handler: EasyHandler): This 
+    public func patch(path: String, handler: EasyHandler): EasyRoute 
 
     /**
     * 添加过滤器
     *
     * @param filter 过滤器实例
     */
-    public func filter(filter: EasyFilter): This 
+    public func filter(filter: EasyFilter): EasyRoute 
 
     /**
     * 启动服务
@@ -159,19 +159,14 @@ public class EasyContext {
     public prop req: EasyRequest 
 
     /**
+    * 响应实例
+    */
+    public prop res: EasyResponse
+
+    /**
     * 日志实例
     */
     public prop logger: Logger 
-
-    /**
-    * 响应码
-    */
-    public mut prop statusCode: UInt16 
-
-    /**
-    * 响应头
-    */
-    public prop headers: Map<String, String> 
 
     /**
     * 用户自定义数据键集
@@ -196,64 +191,6 @@ public class EasyContext {
     public func getUserValue(key: String): ?Any 
 
     /**
-    * 写入响应体
-    *
-    * @param str 响应体内容
-    */
-    public func writeBody(str: String): This 
-
-    /**
-    * 写入响应体
-    *
-    * @param buf 响应体内容
-    */
-    public func writeBody(buf: Array<Byte>): This 
-
-    /**
-    * 覆盖响应体
-    *
-    * @param str 响应体内容
-    */
-    public func overwriteBody(str: String): This 
-
-    /**
-    * 覆盖响应体
-    *
-    * @param buf 响应体内容
-    */
-    public func overwriteBody(buf: Array<Byte>): This 
-
-    /**
-    * 添加响应头
-    *
-    * @param key 键
-    * @param value 值
-    */
-    public func addHeader(key: String, val: String): This 
-   
-    /**
-    * 设置响应体
-    *
-    * @param key 键
-    * @param value 值
-    */
-    public func setHeader(key: String, val: String): This 
-   
-    /**
-    * 删除响应头
-    *
-    * @param key 键
-    */
-    public func delHeader(key: String): This 
-
-    /**
-    * 获取响应体
-    *
-    * @return 响应体字节数组
-    */
-    public func readBody(): Array<Byte> 
-
-    /**
     * 订阅路由响应
     *
     * @param hook 路由响应钩子
@@ -266,7 +203,7 @@ public class EasyContext {
 
 #### EasyConfig
 
-缓存配置
+路由配置
 
 ```cj
 public class EasyConfig {
@@ -274,6 +211,11 @@ public class EasyConfig {
     * 自定义缓存目录
     */
     public var tempDir: String = "./easy_temp"
+
+    /**
+    * 路由前缀路径
+    */
+    public mut prop basePath: String
 }
 
 ```
@@ -465,6 +407,101 @@ public class EasyUserData <: Resource {
     * @return 值
     */
     public func get(key: String): ?Any 
+}
+```
+
+#### EasyResponse
+
+```cj
+public class EasyResponse <: Resource {
+    /**
+    * 响应码
+    */
+    public mut prop statusCode: UInt16 
+
+    /**
+    * 响应头信息
+    */
+    public prop headers: Map<String, String> 
+
+    /**
+    * 将文本写入响应体
+    *
+    * @param str 文本
+    */
+    public func writeBody(str: String): EasyResponse 
+
+    /**
+    * 将字节数组写入响应体
+    *
+    * @param buf 字节数组
+    */
+    public func writeBody(buf: Array<Byte>): EasyResponse 
+
+    /**
+    * 覆盖响应体
+    *
+    * @param str 文本
+    */
+    public func overwriteBody(str: String): EasyResponse 
+
+    /**
+    * 覆盖响应体
+    *
+    * @param buf 字节数组
+    */
+    public func overwriteBody(buf: Array<Byte>): EasyResponse 
+
+    /**
+    * 以JSON方式写入响应体
+    *
+    * @param str 文本
+    */
+    public func writeJSON(str: String): EasyResponse 
+
+    /**
+    * 以JSON方式写入响应体
+    *
+    * @param buf 字节数组
+    */
+    public func writeJSON(buf: Array<Byte>): EasyResponse 
+
+    /**
+    * 以流方式写入响应体
+    *
+    * @param input 输入流
+    */
+    public func writeStream(input: InputStream): EasyResponse 
+
+    /**
+    * 添加响应头
+    *
+    * @param key 键
+    * @param value 值
+    */
+    public func addHeader(key: String, val: String): EasyResponse 
+    
+    /**
+    * 设置响应体
+    *
+    * @param key 键
+    * @param value 值
+    */
+    public func setHeader(key: String, val: String): EasyResponse 
+
+    /**
+    * 删除响应头
+    *
+    * @param key 键
+    */
+    public func delHeader(key: String): EasyResponse 
+
+    /**
+    * 获取响应体
+    *
+    * @return 响应体字节数组
+    */
+    public func readBody(): Array<Byte>
 }
 ```
 
