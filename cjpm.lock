@@ -1,5 +1,5 @@
 version = 0
 
 [requires]
-  multipart = {git = "https://gitcode.com/Cangjie-SIG/multipart", commitId = "774e96d1fd14316adff1fce0eb73c858cea6153b", tag = "0.1.2", output-type = "static"}
-  http_router = {git = "https://gitcode.com/Cangjie-SIG/http_router", commitId = "e336e9b8836f26e3362d0c27ba3162445d022dde", tag = "0.1.0", output-type = "static"}
+  multipart = {git = "https://gitcode.com/Cangjie-SIG/multipart", commitId = "dd0e55d818f33c7a17665864d9d196c8cdd34417", tag = "0.1.3", output-type = "static"}
+  http_router = {git = "https://gitcode.com/Cangjie-SIG/http_router", commitId = "1b20a5aedad29fdb6123195ca9dae2bfa45109f9", tag = "0.1.1", output-type = "static"}
