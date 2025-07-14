@@ -24,7 +24,7 @@ class EasyRequestHandler <: HttpRequestHandler {
 
     func unwrapPath(p: String): ?String {
         if (p.startsWith(config.basePath)) {
-            p[config.basePath.size - 1..]
+            p[config.basePath.size..]
         } else {
             None
         }
